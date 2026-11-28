@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: lab-pvc
+  namespace: k8s-troubleshooter-lab
+spec:
+  accessModes: ["ReadWriteOnce"]
+  storageClassName: nonexistent-lab-storage
+  resources:
+    requests:
+      storage: 64Mi

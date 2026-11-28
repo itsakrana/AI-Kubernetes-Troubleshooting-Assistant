@@ -1,0 +1,17 @@
+import uvicorn
+
+from k8s_troubleshooter.config import get_settings
+
+
+def main() -> None:
+    settings = get_settings()
+    uvicorn.run(
+        "k8s_troubleshooter.api.app:app",
+        host=settings.host,
+        port=settings.port,
+        reload=False,
+    )
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,17 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: lab-failed-job
+  namespace: k8s-troubleshooter-lab
+spec:
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: app
+          image: busybox:1.36
+          command: ["/bin/sh", "-c", "exit 2"]
+          resources:
+            requests: {cpu: "5m", memory: "8Mi"}
+            limits: {cpu: "50m", memory: "16Mi"}

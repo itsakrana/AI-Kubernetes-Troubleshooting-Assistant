@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "k8s-troubleshooter"
+version = "0.1.0"
+description = "Local-first AI assistant for Kubernetes troubleshooting"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi==0.165.0",
+  "uvicorn[standard]==0.40.0",
+  "pydantic==2.14.4",
+  "pydantic-settings==2.16.3",
+  "kubernetes==37.0.3",
+  "google-genai==3.6.1",
+  "mcp==1.30.0",
+  "typer==0.20.1",
+  "jinja2==3.1.6",
+  "python-multipart==0.0.20",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.0.2",
+  "pytest-cov==7.0.0",
+  "ruff==0.14.14",
+  "httpx==0.28.1",
+  "mypy==1.19.1",
+]
+
+[project.scripts]
+troubleshooter = "k8s_troubleshooter.cli.app:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/k8s_troubleshooter"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105"]
+"src/k8s_troubleshooter/collectors/kubernetes.py" = ["S101"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true

@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: lab-probe
+  namespace: k8s-troubleshooter-lab
+  labels:
+    app.kubernetes.io/name: lab-probe
+spec:
+  containers:
+    - name: app
+      image: nginx:1.27-alpine
+      readinessProbe:
+        httpGet: {path: /definitely-missing, port: 80}
+        initialDelaySeconds: 1
+        periodSeconds: 2
+        failureThreshold: 2
+      resources:
+        requests: {cpu: "5m", memory: "16Mi"}
+        limits: {cpu: "100m", memory: "32Mi"}

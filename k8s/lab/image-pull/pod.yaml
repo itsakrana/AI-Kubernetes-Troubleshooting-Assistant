@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: lab-image-pull
+  namespace: k8s-troubleshooter-lab
+  labels:
+    app.kubernetes.io/name: lab-image-pull
+spec:
+  containers:
+    - name: app
+      image: invalid.example.invalid/not-present:0.0.1
+      resources:
+        requests: {cpu: "5m", memory: "8Mi"}
+        limits: {cpu: "50m", memory: "16Mi"}
