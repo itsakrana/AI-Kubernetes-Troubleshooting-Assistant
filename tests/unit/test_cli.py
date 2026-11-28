@@ -1,3 +1,4 @@
+from pathlib import Path
 from types import SimpleNamespace
 
 from typer.testing import CliRunner
@@ -35,7 +36,11 @@ def test_scenario_run_applies_only_allowlisted_lab_manifests(monkeypatch) -> Non
         ]
         assert kwargs["check"] is True
         assert kwargs["timeout"] == 60
-    assert calls[0][0][-1].endswith("k8s\\lab\\namespace.yaml")
+    assert Path(calls[0][0][-1]).parts[-3:] == (
+        "k8s",
+        "lab",
+        "namespace.yaml",
+    )
     assert calls[1][0][-1].endswith("k8s\\lab\\crashloop\\pod.yaml")
 
 
