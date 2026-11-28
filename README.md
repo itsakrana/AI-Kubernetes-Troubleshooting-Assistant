@@ -105,8 +105,4 @@ kubectl get pods -n k8s-troubleshooter-lab
 
 Inspect `docs/INCIDENT-LAB.md` for the scenario list and cleanup details. The cluster setup script requires Docker Desktop's Linux engine and installed `k3d`/`kubectl`.
 
-## Known limitations
 
-- Live Kubernetes and Gemini behavior are environment-dependent and marked as UNVERIFIED until tested.
-- k3d is not required for the offline unit/demo workflows but is required for live incident lab validation.
-- HPA, metrics, ingress, and cluster-component checks depend on optional components and may report evidence unavailable.
